@@ -1,0 +1,48 @@
+:root {
+  /* Core Palette */
+  --bg-dark: #050505; /* Deep matte black */
+  --bg-panel: #0a0a0a; /* Dark charcoal */
+  --bg-overlay: rgba(0, 0, 0, 0.8);
+  
+  /* Neon Accents */
+  --neon-purple: #b026ff;
+  --neon-blue: #00f3ff; /* Cyber blue */
+  --crimson-red: #dc143c;
+  --hologram-magenta: #ff00ff;
+  
+  /* Text */
+  --text-primary: #ffffff;
+  --text-dim: #888888;
+  --text-accent: var(--neon-purple);
+
+  /* Glassmorphism */
+  --glass-bg: rgba(20, 20, 30, 0.4);
+  --glass-border: rgba(176, 38, 255, 0.2);
+  --glass-blur: 12px;
+  
+  /* Animation Speeds */
+  --speed-fast: 0.3s;
+  --speed-normal: 0.6s;
+  --speed-slow: 2s;
+
+  /* Fonts */
+  --font-main: 'Inter', system-ui, sans-serif;
+  --font-display: 'Orbitron', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bg-panel);
+  border: 1px solid var(--neon-purple);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-purple);
+}

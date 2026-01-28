@@ -1,0 +1,72 @@
+@import './styles/variables.css';
+@import './styles/global.css';
+
+.main-interface {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+  /* User requested margin */
+}
+
+/* Keyframes accessible globally */
+@keyframes flicker {
+  0% {
+    opacity: 1;
+  }
+
+  5% {
+    opacity: 0.8;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  15% {
+    opacity: 0.3;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  55% {
+    opacity: 0.5;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 5px var(--neon-purple);
+  }
+
+  50% {
+    box-shadow: 0 0 20px var(--neon-purple), 0 0 10px var(--crimson-red);
+  }
+
+  100% {
+    box-shadow: 0 0 5px var(--neon-purple);
+  }
+}

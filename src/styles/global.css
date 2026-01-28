@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;500;700;900&family=Space+Mono&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    cursor: default;
+    /* Custom cursor planned? Or standard? Prompt mentions "Cinematic motion", maybe custom cursor later. For now, let's keep default cursor or standard pointer to be safe, but "cursor: none" usually implies a custom cursor component nicely. I'll revert to default for now to avoid usability issues until I build the cursor. */
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Utility for glow */
+.glow-text {
+    text-shadow: 0 0 10px var(--neon-purple);
+}
+
+.glow-box {
+    box-shadow: 0 0 15px var(--glass-border);
+}
+
+/* Full screen wrapper */
+#root {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+}

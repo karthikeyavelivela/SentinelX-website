@@ -1,0 +1,129 @@
+.module-card {
+    width: 500px;
+    background: rgba(5, 5, 10, 0.85);
+    /* Darker, more contrast */
+    backdrop-filter: blur(12px);
+    /* Clip-path for "Tech" shape */
+    clip-path: polygon(20px 0, 100% 0,
+            100% calc(100% - 20px), calc(100% - 20px) 100%,
+            0 100%, 0 20px);
+    border: none;
+    /* Borders handled by pseudo-elements or container */
+    padding: 1.5rem;
+    position: relative;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+    /* Fallback border */
+}
+
+/* Cyber border effect */
+.module-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    clip-path: polygon(20px 0, 100% 0,
+            100% calc(100% - 20px), calc(100% - 20px) 100%,
+            0 100%, 0 20px);
+    box-shadow: inset 0 0 0 1px var(--glass-border);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* "Tab" decoration top left */
+.module-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 25px;
+    height: 2px;
+    background: var(--highlight-color);
+    box-shadow: 0 0 10px var(--highlight-color);
+}
+
+.module-card:hover {
+    background: rgba(20, 20, 30, 0.95);
+    transform: scale(1.05);
+    /* Slight zoom, no translate to keep stable */
+    z-index: 100;
+}
+
+.module-icon {
+    margin-bottom: 0.5rem;
+    filter: drop-shadow(0 0 5px var(--highlight-color));
+}
+
+.module-content h3 {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.module-desc {
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    font-family: var(--font-main);
+    line-height: 1.2;
+}
+
+/* Cyber accents */
+.card-corner {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border: 2px solid var(--highlight-color);
+    transition: all 0.3s ease;
+}
+
+.corner-tl {
+    top: 0;
+    left: 0;
+    border-right: none;
+    border-bottom: none;
+}
+
+.corner-br {
+    bottom: 0;
+    right: 0;
+    border-left: none;
+    border-top: none;
+}
+
+.module-card:hover .card-corner {
+    width: 100%;
+    height: 100%;
+    opacity: 0.2;
+}
+
+.scan-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--highlight-color);
+    opacity: 0.5;
+    transform: translateY(-100%);
+    animation: scan 4s linear infinite;
+    display: none;
+}
+
+.module-card:hover .scan-line {
+    display: block;
+}
+
+@keyframes scan {
+    0% {
+        transform: translateY(-100%);
+    }
+
+    100% {
+        transform: translateY(300px);
+    }
+}

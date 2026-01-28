@@ -1,0 +1,40 @@
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-dark);
+    font-family: var(--font-display);
+    overflow: hidden;
+    transition: transform 1.5s cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+.loading-text {
+    font-size: 3rem;
+    color: var(--text-primary);
+    letter-spacing: 0.5rem;
+    text-transform: uppercase;
+    z-index: 10;
+    text-shadow: 0 0 10px var(--neon-purple);
+    white-space: nowrap;
+}
+
+/* Slide Up Animation */
+.loading-screen.slide-up {
+    transform: translateY(-100%);
+    border-bottom: 2px solid var(--neon-purple);
+    box-shadow: 0 0 50px var(--neon-purple);
+}
+
+.loading-content {
+    transition: opacity 0.5s ease-out;
+}
+
+.loading-screen.slide-up .loading-content {
+    opacity: 0;
+}

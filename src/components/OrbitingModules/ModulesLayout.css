@@ -1,0 +1,112 @@
+.modules-orbit-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    /* Not display: flex; we use absolute pos from center */
+    z-index: 5;
+    pointer-events: none;
+    /* Let clicks pass through empty space */
+}
+
+.orbit-item-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    /* Rotate to angle, translate out, then rotate back to keep card upright */
+    transform: rotate(var(--angle)) translate(var(--radius)) rotate(calc(var(--angle) * -1));
+    width: 0;
+    height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: auto;
+    /* Re-enable clicks on cards */
+}
+
+/* Connection Lines */
+/* Since the wrapper is at the card position, we need to draw a line BACK to the center */
+/* Or we can position lines from the center. Let's try positioning line at wrapper but rotated carefully */
+
+.connection-line-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--radius);
+    /* Length back to center */
+    height: 2px;
+    transform-origin: left center;
+    /* We need to rotate it to point to center. 
+     The wrapper was rotated by --angle.
+     If we want the line to point to center, it should be rotated opposite or correctly aligned.
+     Actually, simpler: put the line in the center and rotate it OUT to the card.
+  */
+    /* Retrying with separate line approach if this is hard CSS logic. 
+     But let's try: relative to wrapper, center is at:
+     x: -radius * cos(angle) ... complicated.
+  */
+
+    /* Alternative: Render lines in the main core or a separate svg layer. */
+    /* Let's try to make the line invisible here and handle it differently or use a pseudo element on the wrapper BEFORE rotation cleanup? */
+    display: none;
+    /* Temporarily hide complex CSS lines */
+}
+
+/* New approach for lines: Line from center to item */
+.orbit-line {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--radius);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon-purple));
+    transform-origin: left center;
+    transform: rotate(var(--angle));
+    z-index: -1;
+}
+
+/* Animation on mount */
+.orbit-item-wrapper {
+    opacity: 0;
+    animation: reveal 0.5s ease-out forwards;
+    animation-delay: calc(var(--index) * 0.1s + 1.5s);
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: rotate(var(--angle)) translate(calc(var(--radius) + 50px)) rotate(calc(var(--angle) * -1));
+    }
+
+    to {
+        opacity: 1;
+        transform: rotate(var(--angle)) translate(var(--radius)) rotate(calc(var(--angle) * -1));
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1000px) {
+    .modules-orbit-container {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+        padding: 20px;
+        margin-top: 50px;
+    }
+
+    .orbit-item-wrapper {
+        position: relative;
+        transform: none !important;
+        width: auto;
+        height: auto;
+        animation: none;
+        opacity: 1;
+    }
+}

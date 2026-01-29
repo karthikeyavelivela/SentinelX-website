@@ -44,6 +44,10 @@
     box-shadow: 0 0 10px var(--highlight-color);
 }
 
+.module-card {
+    cursor: pointer;
+}
+
 .module-card:hover {
     background: rgba(20, 20, 30, 0.95);
     transform: scale(1.05);

@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { type LucideIcon } from 'lucide-react';
 import './ModuleItem.css';
 
@@ -9,11 +10,24 @@ interface ModuleItemProps {
     delay?: number;
     highlightColor?: string;
     angle: number; // For positioning lines
+    moduleId?: string; // For navigation
 }
 
-const ModuleItem: React.FC<ModuleItemProps> = ({ title, Icon, description, highlightColor = 'var(--neon-purple)' }) => {
+const ModuleItem: React.FC<ModuleItemProps> = ({ title, Icon, description, highlightColor = 'var(--neon-purple)', moduleId }) => {
+    const navigate = useNavigate();
+
+    const handleClick = () => {
+        if (moduleId) {
+            navigate(`/module/${moduleId}`);
+        }
+    };
+
     return (
-        <div className="module-card" style={{ '--highlight-color': highlightColor } as React.CSSProperties}>
+        <div 
+            className="module-card" 
+            style={{ '--highlight-color': highlightColor } as React.CSSProperties}
+            onClick={handleClick}
+        >
             <div className="module-icon">
                 <Icon size={24} color={highlightColor} />
             </div>

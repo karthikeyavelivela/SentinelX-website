@@ -4,13 +4,13 @@ import ModuleItem from './ModuleItem';
 import './ModulesLayout.css';
 
 const MODULES = [
-    { title: "Application Security Tool", Icon: Globe, color: "#32d9ff", desc: "Architecture & Design" },
-    { title: "Sub domain Mapping", Icon: Code, color: "#b026ff", desc: "Endpoint & API Analysis" },
-    { title: "Endpoint Analysis", Icon: Lock, color: "#ff00ff", desc: "Auth Flow Inspection" },
-    { title: "API Analysis", Icon: AlertTriangle, color: "#dc143c", desc: "Injection Detection" },
-    { title: "Automated Vulnerability Scanning", Icon: Settings, color: "#32d9ff", desc: "Security Headers & Protocols" },
-    { title: "Risk Engine", Icon: Shield, color: "#dc143c", desc: "Business Impact Scoring" },
-    { title: "Reporting", Icon: FileText, color: "#b026ff", desc: "Executive Summaries" },
+    { id: "application-security-tool", title: "Application Security Tool", Icon: Globe, color: "#32d9ff", desc: "Architecture & Design" },
+    { id: "sub-domain-mapping", title: "Sub domain Mapping", Icon: Code, color: "#b026ff", desc: "Endpoint & API Analysis" },
+    { id: "endpoint-analysis", title: "Endpoint Analysis", Icon: Lock, color: "#ff00ff", desc: "Auth Flow Inspection" },
+    { id: "api-analysis", title: "API Analysis", Icon: AlertTriangle, color: "#dc143c", desc: "Injection Detection" },
+    { id: "automated-vulnerability-scanning", title: "Automated Vulnerability Scanning", Icon: Settings, color: "#32d9ff", desc: "Security Headers & Protocols" },
+    { id: "risk-engine", title: "Risk Engine", Icon: Shield, color: "#dc143c", desc: "Business Impact Scoring" },
+    { id: "reporting", title: "Reporting", Icon: FileText, color: "#b026ff", desc: "Executive Summaries" },
 ];
 
 const ModulesLayout: React.FC = () => {
@@ -45,6 +45,7 @@ const ModulesLayout: React.FC = () => {
                             highlightColor={mod.color}
                             description={mod.desc}
                             angle={angleDeg}
+                            moduleId={mod.id}
                         />
                     </div>
                 );

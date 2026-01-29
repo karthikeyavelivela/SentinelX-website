@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import LoadingScreen from './components/LoadingScreen/LoadingScreen';
 import HeroCore from './components/HeroCore/HeroCore';
 import ModulesLayout from './components/OrbitingModules/ModulesLayout';
 import DigitalGrid from './components/Background/DigitalGrid';
 import HUDOverlay from './components/UI/HUDOverlay';
+import ModuleDetail from './components/ModuleDetail/ModuleDetail';
 import './index.css';
 
-function App() {
+function Home() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -34,6 +36,15 @@ function App() {
         </main>
       )}
     </div>
+  );
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/module/:moduleId" element={<ModuleDetail />} />
+    </Routes>
   );
 }
 
